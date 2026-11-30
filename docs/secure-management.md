@@ -1,194 +1,104 @@
-\# Secure Router and Switch Management
+Secure Router and Switch Management
 
-
-
-\## Issue
+Issue
 
 Issue #3 — Secure Router and Switch Management
 
+Goal
 
+The goal was to improve admin access to the PC Café network devices by using local administrator accounts and SSH instead of insecure remote access.
 
-\## Objective
+Devices Secured
 
-Improve administrative access to the PC Café network devices by using secure local administrator accounts and SSH instead of insecure remote management methods.
+* PC_Cafe router
+* Ops_Switch
+* Guest_Switch
+* BackOffice_Switch
 
+Router Configuration
 
+The PC_Cafe router was configured with:
 
-\## Devices Secured
-
-\- PC\_Cafe router
-
-\- Ops\_Switch
-
-\- Guest\_Switch
-
-\- BackOffice\_Switch
-
-
-
-\## Router Configuration
-
-The PC\_Cafe router was configured with:
-
-\- Local administrator accounts
-
-\- Enable secret
-
-\- Domain name `pc-cafe.local`
-
-\- 1024-bit RSA keys
-
-\- SSH version 2
-
-\- Local authentication on VTY lines
-
-\- SSH-only remote access
-
-
+* Local administrator accounts
+* Enable secret
+* Domain name pc-cafe.local
+* 1024-bit RSA keys
+* SSH version 2
+* Local authentication on VTY lines
+* SSH-only remote access
 
 VTY configuration:
 
-
-
-```text
-
 line vty 0 4
+ login local
+ transport input ssh
 
-&#x20;login local
+SSH was successfully tested from a client PC.
 
-&#x20;transport input ssh
+Operations Switch
 
-```
+The Operations switch was configured with:
 
-
-
-SSH was successfully verified from a client PC.
-
-
-
-\## Operations Switch
-
-The Operations switch was configured for secure management.
-
-
-
-Management settings:
-
-\- Hostname: `Ops\_Switch`
-
-\- Management VLAN: VLAN 10
-
-\- Management IP: `192.168.0.36/27`
-
-\- Default gateway: `192.168.0.33`
-
-\- SSH version 2
-
-\- Local administrator authentication
-
-\- SSH-only VTY access
-
-
+* Hostname: Ops_Switch
+* Management VLAN: VLAN 10
+* Management IP: 192.168.0.36/27
+* Default gateway: 192.168.0.33
+* SSH version 2
+* Local administrator authentication
+* SSH-only VTY access
 
 Remote SSH login from the Reception PC was successfully tested.
 
-
-
-\## Guest Switch
+Guest Switch
 
 The Guest switch was configured with:
 
-\- Hostname: `Guest\_Switch`
+* Hostname: Guest_Switch
+* Management interface: VLAN 1
+* Management IP: 192.168.0.30/27
+* Default gateway: 192.168.0.1
+* SSH version 2
+* Local administrator authentication
+* SSH-only VTY access
 
-\- Management interface: VLAN 1
+The management interface was verified as up/up.
 
-\- Management IP: `192.168.0.30/27`
-
-\- Default gateway: `192.168.0.1`
-
-\- SSH version 2
-
-\- Local administrator authentication
-
-\- SSH-only VTY access
-
-
-
-The management interface was verified as `up/up`.
-
-
-
-\## Back Office Switch
+Back Office Switch
 
 The Back Office switch was configured with:
 
-\- Hostname: `BackOffice\_Switch`
-
-\- Management interface: VLAN 1
-
-\- Management IP: `192.168.0.125/27`
-
-\- Default gateway: `192.168.0.126`
-
-\- SSH version 2
-
-\- Local administrator authentication
-
-\- SSH-only VTY access
-
-
+* Hostname: BackOffice_Switch
+* Management interface: VLAN 1
+* Management IP: 192.168.0.125/27
+* Default gateway: 192.168.0.126
+* SSH version 2
+* Local administrator authentication
+* SSH-only VTY access
 
 Remote SSH access was successfully tested from the Back Office network.
 
+Security Improvement
 
+Before this change, secure remote management was not fully configured.
 
-\## Security Improvement
+After the changes:
 
-Before this change, the switches did not have secure remote management configured. Their VTY lines used basic login settings and did not require SSH.
+* SSH version 2 was enabled
+* RSA keys were generated
+* Local administrator authentication was required
+* Telnet was disabled by allowing only SSH on VTY lines
+* Management IP addresses were configured
+* Secure remote login was tested successfully
 
+Verification
 
-
-After the change:
-
-\- SSH version 2 is enabled.
-
-\- RSA encryption keys are installed.
-
-\- Local administrator authentication is required.
-
-\- Telnet is disabled by allowing only SSH on VTY lines.
-
-\- Management interfaces were configured where required.
-
-\- Secure remote login was successfully tested.
-
-
-
-\## Verification
-
-The following commands were used to verify the implementation:
-
-
-
-```text
+The following commands were used to verify the configuration:
 
 show ip ssh
-
 show ip interface brief
-
 show running-config | section line vty
-
 show running-config | include username
 
-```
+Result
 
-
-
-SSH login tests successfully reached the network devices and provided privileged access using the configured enable secret.
-
-
-
-\## Result
-
-Secure administrative management was successfully implemented across the PC Café router and switches.
-
+Secure administrative access was successfully implemented on the PC Café router and switches.
