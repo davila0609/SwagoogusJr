@@ -23,4 +23,4 @@ SSH version 2 is used for secure management of the router and switches.
 
 ## Architecture Diagram
 
-https://github.com/davila0609/SwagoogusJr/blob/main/docs/screenshots/7397557D-0BB5-461B-B343-1DBA606CB83E.png?raw=true
+![PC Café System Architecture](screenshots/7397557D-0BB5-461B-B343-1DBA606CB83E.png)
