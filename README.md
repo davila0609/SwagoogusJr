@@ -2,6 +2,9 @@
 
 CIS 3353 Computer Systems Security final project.
 
+# System Architecture 
+docs/screenshots/7397557D-0BB5-461B-B343-1DBA606CB83E.png
+
 ## Project Goal
 
 The goal of this project was to improve the security of a PC Café network built in Cisco Packet Tracer.
