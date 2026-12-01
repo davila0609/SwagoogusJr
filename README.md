@@ -33,6 +33,12 @@ The goal of this project was to improve the security of a PC Café network built
 1. Assess Current PC Café Network Security
 2. Implement Network Access Control
 3. Secure Router and Switch Management
+   **## Story Points and Contributions
+
+| Member Name | Total Story Points | User Stories | Tasks/Issues |
+|---|---:|---:|---:|
+| Yassin Khodir | 13 | 3 | 0 |
+| Dalilah Avila | 3 | 0 | 0 |**
 
 ## Team
 
