@@ -3,7 +3,7 @@
 CIS 3353 Computer Systems Security final project.
 
 # System Architecture 
-docs/screenshots/7397557D-0BB5-461B-B343-1DBA606CB83E.png
+https://github.com/davila0609/SwagoogusJr/blob/373f0f51a642aceb44e16ecafa5ebc25b6851cca/docs/screenshots/7397557D-0BB5-461B-B343-1DBA606CB83E.png
 
 ## Project Goal
 
